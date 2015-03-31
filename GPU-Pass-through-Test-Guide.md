@@ -4,6 +4,7 @@ This is a set of instructions to help get useful coherent data out of GPU pass-t
 
 First these are the steps to setup VMs for GPU pass-through. The outdated OpenXT documentation covers this but it is no longer correct.
 
+- Upgrade the firmware
 - Install OpenXT
 - Install a Windows 7 VM with tools
 - Shutdown the VM
