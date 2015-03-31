@@ -10,4 +10,8 @@ TODO JED
 
 When doing GPU pass-through testing it is important to note everything listed below:
 
-* Computer model, form factor, firmware version
+* Computer/System
+** Model
+** Form factor
+** BIOS/firmware version
+* Guest: Windows version, updates installed, 
