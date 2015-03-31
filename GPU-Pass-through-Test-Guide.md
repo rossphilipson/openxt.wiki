@@ -16,7 +16,8 @@ When doing GPU pass-through testing it is important to note everything listed be
  * BIOS/Firmware version
  * CPU information
  * RAM information
- * Custom configuration (e.g. TXT disabled, TPM off etc).
+ * TXT/TPM enabled/disabled
+ * Other custom configuration
 * Guest VM
  * Windows version (+32b/64b)
  * Windows update status (installed/current)
@@ -30,8 +31,10 @@ When doing GPU pass-through testing it is important to note everything listed be
  * Card manufacturer (optional)
 * OpenXT
  * Build number/Build source
- * Custom settings (e.g. XSM disabled, SELinux disabled)
- * Custom build of modules/packages
+ * XSM enabled/disabled
+ * SELinux enabled/disabled
+ * Stubdom enable/disabled
+ * Other custom configuration
 * Custom Build (e.g. Xen, dom0, qemu etc)
  * Version
  * Changes to module/package
