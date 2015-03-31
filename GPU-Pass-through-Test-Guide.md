@@ -28,4 +28,6 @@ When doing GPU pass-through testing it is important to note everything listed be
  * Build number/Build source
  * Custom settings (e.g. XSM disabled, SELinux disabled)
  * Custom build of modules/packages
-  * Module/Package
+* Custom Build (e.g. Xen, dom0, qemu etc)
+ * Version
+ * Changes to module/package
