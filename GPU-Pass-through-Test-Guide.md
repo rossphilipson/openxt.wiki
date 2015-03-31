@@ -4,7 +4,17 @@ This is a set of instructions to help get useful coherent data out of GPU pass-t
 
 First these are the steps to setup VMs for GPU pass-through. The outdated OpenXT documentation covers this but it is no longer correct.
 
-TODO JED
+- Install OpenXT
+- Install a Windows 7 VM with tools
+- Shutdown the VM
+- Run lspci -qnn in a shell and find the card you want to passthrough, and check if it has an associated audio card
+- If there is an associated audio card, pass it through to the VM
+- In the main VM options tab, set 3D graphics to "Enabled", or to the GPU you want if you have multiple ones installed
+- Start the VM (it will get an "HDX" badge, ignore that UI bug)
+- Let Windows install its awful graphics driver, and once it's done disable the GPU in the device manager, then reboot the VM
+- Download the drivers from the chip manufacturer (AMD/NVIDIA), and install then.
+- Reboot the VM
+- Disable the OpenXT graphics in the device manager to avoid annoying error messages.
 
 ### Testing Guidelines
 
