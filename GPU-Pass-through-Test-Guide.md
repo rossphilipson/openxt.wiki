@@ -11,7 +11,21 @@ TODO JED
 When doing GPU pass-through testing it is important to note everything listed below:
 
 * Computer/System
- * Model
+ * Vendor/Model
  * Form factor
- * BIOS/firmware version
-* Guest: Windows version, updates installed, 
+ * BIOS/Firmware version
+ * Custom configuration (e.g. TXT disabled, TPM off etc).
+* Guest VM
+ * Windows version (+32b/64b)
+ * Windows update status (installed/current)
+ * Anti-virus or related software installed
+ * Other software (optional)
+* GPU (for 1 or more pass-through cards)
+ * Vendor/Model
+ * Windows driver package version
+ * Card manufacturer (optional)
+* OpenXT
+ * Build number/Build source
+ * Custom settings (e.g. XSM disabled, SELinux disabled)
+ * Custom build of modules/packages
+  * Module/Package
