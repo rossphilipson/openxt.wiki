@@ -14,10 +14,14 @@ When doing GPU pass-through testing it is important to note everything listed be
  * Vendor/Model
  * Form factor
  * BIOS/Firmware version
+ * CPU information
+ * RAM information
  * Custom configuration (e.g. TXT disabled, TPM off etc).
 * Guest VM
  * Windows version (+32b/64b)
  * Windows update status (installed/current)
+ * Number vCPUs
+ * Assigned RAM
  * Anti-virus or related software installed
  * Other software (optional)
 * GPU (for 1 or more pass-through cards)
