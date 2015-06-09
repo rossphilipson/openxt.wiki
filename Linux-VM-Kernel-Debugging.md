@@ -1,9 +1,19 @@
-﻿These are some handy steps for doing Linux live kernel debugging on the OpenXT platform. OpenXT makes this readily doable by using serial over IP within QEMU to connect the remote debugger GDB to the kernel debugger KGDB. Of course everyone has their favorite distro but for this we will stick to just one – Debian. Most of the steps should be the same with other flavors aside from the package management bits and specifics of rebuilding the kernel sources.
-
 ## Table of Content
 
+* <a href="#introduction">Introduction</a>
 * <a href="#beforehand">Beforehand</a>
 * <a href="#building-the-kernel">Building the Kernel</a>
+* <a href="#installing-the-kernel">Installing the Kernel</a>
+* <a href="#setup-the-debugger">Setup the Debugger</a>
+* <a href="#connecting-serial-ports">Connecting Serial Ports</a>
+* <a href="#remote-kernel-debugging">Remote Kernel Debugging</a>
+* <a href="#modules-and-a-practical Example">Modules and a Practical Example</a>
+* <a href="#debugging-modules">Debugging Modules</a>
+* <a href="#serial-console-tracing">Serial Console Tracing</a>
+
+## Introduction
+﻿
+These are some handy steps for doing Linux live kernel debugging on the OpenXT platform. OpenXT makes this readily doable by using serial over IP within QEMU to connect the remote debugger GDB to the kernel debugger KGDB. Of course everyone has their favorite distro but for this we will stick to just one – Debian. Most of the steps should be the same with other flavors aside from the package management bits and specifics of rebuilding the kernel sources.
 
 ## Beforehand
 
