@@ -2,7 +2,7 @@ It is well known that every programmer has their own preferred code formatting s
 
 ## Work With Existing Format and Style
 
-In general it is practical to just follow the code format and style that exists in the code at hand. In some cases it is vital that this is done. E.g. if a programmer is working in an open source project like Linux or Xen they had better follow the formatting rules or they will never get their code up-streamed. Most mature projects have coding guidelines. Here are a few:
+In general it is practical to just follow the code format and style that exists in the code at hand. In some cases it is vital that this is done. E.g. if a programmer is working in an open source project like Linux or Xen, they had better follow the formatting rules or they will never get their code up-streamed. Most mature projects have coding guidelines. Here are a few:
 
 https://www.kernel.org/doc/Documentation/CodingStyle
 
