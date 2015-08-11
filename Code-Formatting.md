@@ -7,3 +7,11 @@ In general it is practical to just follow the code format and style that exists 
 https://www.kernel.org/doc/Documentation/CodingStyle
 
 http://www.xenproject.org/help/contribution-guidelines.html
+
+Aside from things that come from projects outside of OpenXT, most of the code in OpenXT does have some format and style that the author was shooting for. Sometimes it is easy to see what it was and the best practice is to follow along. But sometimes the code is a Wild West mess and really needs some cleaning up. In these cases, a programmer may decide to do a major re-formatting.
+
+## Separate Commit
+
+While working on code, programmers may clean up a bit of formatting here and there (kills some white space, get rid of a tab, correct something minor). In these cases, it is mostly OK to just do this in the same commit or pull request with the actual code modifications that are being done.
+
+On the hand, if a major reformatting is being done too, this should definitely go in a separate commit or pull request. Mixing code changes with reformatting makes it impossible to see what is being changed functionally and thus extremely difficult to review. It also makes it very hard to go back in history to find and fix bugs.
