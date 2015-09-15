@@ -265,11 +265,17 @@ This would be something like adding per-VM config options like the following:
 * default to 0 when not specified (RJP I am leaning towards default to reasonable limits)?
 
 === XSM ===
-To get XSM involved in controlling access to V4V objects we first need to enumerate the objects and the actions that are performed on them.
-The objects will likely be easy enough to enumerate.
-From a quick chat with Ross yesterday there's obviously the ring itself but there will likely be others including those belonging to the v4vtables stuffs.
-Some work should be done to fill in the following data:
+
+To get XSM involved in controlling access to V4V objects we first need to enumerate the objects and the actions that are performed on them. The objects will likely be easy enough to enumerate. From a quick chat  yesterday there's obviously the ring itself but there will likely be others including those belonging to the v4vtables stuffs. Some work should be done to fill in the following data:
+
 ==== Objects & Actions ====
+
+Actions for V4V Ring: <br>
+<b>Action         Description</b><br>
+Create<br>
+Destroy<br>
+Semd<br>
+
 {| class="wikitable"
  |+Actions for V4V Ring
  | Action || Description
