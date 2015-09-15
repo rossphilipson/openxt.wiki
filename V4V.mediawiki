@@ -325,44 +325,24 @@ Next steps include a proposal for forward progress on V4V access control with XS
 
 == Musings ==
 
-<pre>
- So here is some of the reasoning behind why we think v4v is a good solution
- for inter-domain communication (and why we think it is better than the current
- shared memory grant method that is used).
-
- Reasons why the v4v method is quite good even though it does memory copies:
-  - Memory transfer speeds through the FSB in modern chipsets is quite fast. Speeds
-    on the order of 10-12 Gb/s (over say 2 DRAM channels) can be realized.
-  - Transfers on a single clock cycle using SSE(2)(3) instructions allow moving up to 128 bits at a time.
-  - Locality of reference arguments with respect to processor caches imply even
-    more speed-up due to likely cache hits (this may in fact make the most difference in mem copy speed).
-
- Reasons why the v4v method is better than the shared memory grant method:
-  - v4v provides much better domain isolation since one domain's memory is never seen by another and
-    the hypervisor (the most trusted component) brokers all interactions. This also implies that the
-    structure of the ring can be trusted.
-  - Use of v4v obviates the event channel availability issue since it doesn't consume individual channel
-    bits when using VIRQs. <i>This one is obsolete since it was switched to normal event channel use.</i>
-  - The projected overhead of VMEXITs (that was originally cited as a majorly limiting factor) did not
-    manifest itself as an issue. In fact, it can be seen that in the worst case v4v is not causing many
-    more VMEXITs than the shared memory grant method and in general is at parity with the existing method.
-  - The implementation specifics of v4v make its use in both a Windows and a Unix/Linux type OS's very
-    simple and natural (ReadFile/WriteFile and sockets respectively). In addition, v4v uses TCP/IP protocol
-    semantics which are widely understood and does not introduce an entire new protocol set that must be learned.
-
- Some of the downsides to using the shared memory grant method:
-  - This method imposes an implicit ordering on domain destruction. When this ordering is not honored the
-    grantor domain cannot shutdown while the grantee still holds references. In the extreme case where the grantee
-    domain hangs or crashes without releasing it granted pages, both domains can end up hung and
-    unstoppable - the DEADBEEF issue. <i>This issue does not occur with libvchan we discovered.</i>
-  - You can't trust any ring structures, because the entire set of pages that are granted are available to be
-    written by the other guest.
-  - The PV connect/disconnect state-machine is poorly implemented. There's no trivial mechanism to synchronize
-    disconnecting/reconnecting and dom0 must also allow the two domains to see parts of xenstore belonging to
-    the other domain in the process.
-  - Using the grant-ref model and having to map grant pages on each transfer cause updates to V->P memory mappings
-    and thus leads to TLB misses and flushes (TLB flushes are expensive operations).
-</pre>
+So here is some of the reasoning behind why we think v4v is a good solution for inter-domain communication (and why we think it is better than the current shared memory grant method that is used).<br>
+<br>
+Reasons why the v4v method is quite good even though it does memory copies:<br>
+* Memory transfer speeds through the FSB in modern chipsets is quite fast. Speeds on the order of 10-12 Gb/s (over say 2 DRAM channels) can be realized.
+* Transfers on a single clock cycle using SSE(2)(3) instructions allow moving up to 128 bits at a time.
+* Locality of reference arguments with respect to processor caches imply even more speed-up due to likely cache hits (this may in fact make the most difference in mem copy speed).
+<br>
+Reasons why the v4v method is better than the shared memory grant method:<br>
+* v4v provides much better domain isolation since one domain's memory is never seen by another and the hypervisor (the most trusted component) brokers all interactions. This also implies that the structure of the ring can be trusted.
+* Use of v4v obviates the event channel availability issue since it doesn't consume individual channel bits when using VIRQs. <i>This one is obsolete since it was switched to normal event channel use.</i>
+* The projected overhead of VMEXITs (that was originally cited as a majorly limiting factor) did not manifest itself as an issue. In fact, it can be seen that in the worst case v4v is not causing many more VMEXITs than the shared memory grant method and in general is at parity with the existing method.
+* The implementation specifics of v4v make its use in both a Windows and a Unix/Linux type OS's very simple and natural (ReadFile/WriteFile and sockets respectively). In addition, v4v uses TCP/IP protocol semantics which are widely understood and does not introduce an entire new protocol set that must be learned.
+<br>
+Some of the downsides to using the shared memory grant method:<br>
+* This method imposes an implicit ordering on domain destruction. When this ordering is not honored the  grantor domain cannot shutdown while the grantee still holds references. In the extreme case where the grantee    domain hangs or crashes without releasing it granted pages, both domains can end up hung and unstoppable - the DEADBEEF issue. <i>This issue does not occur with libvchan we discovered.</i>
+* You can't trust any ring structures, because the entire set of pages that are granted are available to be written by the other guest.
+* The PV connect/disconnect state-machine is poorly implemented. There's no trivial mechanism to synchronize    disconnecting/reconnecting and dom0 must also allow the two domains to see parts of xenstore belonging to the other domain in the process.
+* Using the grant-ref model and having to map grant pages on each transfer cause updates to V->P memory mappings and thus leads to TLB misses and flushes (TLB flushes are expensive operations).
 
 == Upstream Notes ==
 
