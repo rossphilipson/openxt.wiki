@@ -161,6 +161,22 @@ The interface and semantics for using V4V are quite simle. Its likeness to TCP/I
 <u>Performance:</u><br>
 Though the reliance on data copying from one domain to another may seem a major performance issue, it actually turns out not to be. Data copies on modern systems are extremely fast due to memory/bus speeds and advanced instructions allowing larger copies per CPU cycle. In addition, due to locality of reference with respect to CPU caches when using V4V, most copies will occur in cache drastically speeding up the data copies. Finally V4V does not introduce any extra overhead due to VMEXITs than existing solutions.
 
+== V4V Design Improvements ==
+
+=== Connection ===
+
+At the moment V4V, doesn't keep track of an established connection, which have an impact on the firewall ability to track connections, and make every rings of a guest potentially able to receive message from any other guest.
+
+One possible solution is to provide the ability to have private rings that are only for receiving data from a specific guest.
+
+* connect hypercall
+
+=== Scability improvements ===
+
+The notification mechanism currently present doesn't allow any communication between the hypervisor and the guest. The mechanism is just notifying the guest that something happened, and this is up to the guest to find out which elements changed.
+
+One way to improve here, would be do offer a list of events along with the notification.
+Instead of reinventing a brand new mechanism, we could have a v4v ring that is only use by the hypervisor to write events. Those events would allow the guest to identify which rings need processing, and which destinations have space too. It could also have other events: connection request, etc.
 == V4V Access Control ==
 
 === Current Approach ===
