@@ -270,40 +270,8 @@ To get XSM involved in controlling access to V4V objects we first need to enumer
 
 ==== Objects & Actions ====
 
-Actions for V4V Ring: <br>
-<b>Action         Description</b><br>
-Create<br>
-Destroy<br>
-Semd<br>
-
-{| class="wikitable"
- |+Actions for V4V Ring
- | Action || Description
- |- 
- | Create
- |
- |-
- | Destroy
- |
- |-
- | Send
- |
- |}
-
-
-{| class="wikitable"
- |+Actions for v4vtable entries
- | Action || Description
- |- 
- | Create
- |
- |-
- | Delete
- |
- |-
- | Read
- |
- |}
+Actions for V4V Ring: Create, Destroy, Send<br>
+Actions for v4vtable entries: Create, Delete, Read<br>
 
 Further this data should be linked to the structures (source file and line) where the XSM label will live and where the access control hooks need to be placed.
 Similarly we'll need to work up a patch to the default XSM policy which adds the necessary object classes and access vectors.
