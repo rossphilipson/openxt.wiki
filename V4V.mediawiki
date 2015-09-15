@@ -177,6 +177,7 @@ The notification mechanism currently present doesn't allow any communication bet
 
 One way to improve here, would be do offer a list of events along with the notification.
 Instead of reinventing a brand new mechanism, we could have a v4v ring that is only use by the hypervisor to write events. Those events would allow the guest to identify which rings need processing, and which destinations have space too. It could also have other events: connection request, etc.
+
 == V4V Access Control ==
 
 === Current Approach ===
