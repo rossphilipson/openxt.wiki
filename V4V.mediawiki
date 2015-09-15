@@ -204,9 +204,9 @@ We'll also address some concerns raised internally with regard to XSM.
 General issues w/r to v4vtables raised in Patchset 10 came from Tim D.
 These had less to do with security than they did with general implementation details but since v4vtables is a security mechanism these are discussed here.
 Specifically see issues like #126 and any others with the phrase "v4vtables misery".
-<code>
+<pre>
   [Issue 126] More v4vtables mess
-</code>
+</pre>
 Tim also asked for a more explicit description of the calling convention for v4vtables rules.  From this it's reasonable to conclude that v4vtables needs more love before it'll be ready for upstream.
 
 ==== Denial of Service ====
@@ -323,9 +323,11 @@ Now that we've extended XSM to govern v4vtables rules it makes sense to expose t
 This makes v4vtables much closer to a real firewall in that the guest is in control of their own policy.
 Still dom0 will be able to create and delete policy as well and with the XSM rules it's possible for dom0 to add rules that the guest cannot manipulate or even see:
 
+<pre>
  allow domA_t self:v4v_rule { create delete read };
  allow dom0_t domA_t:v4v_rule { delete read };
  allow dom0_t dom0_t:v4v_rule { create delete read };
+</pre>
 
 This would allow both domA and dom0 to create and delete rules but dom0 would be able to delete rules that belong to domA but domA would not be able to manipulate rules created by dom0.
 Obviously there would need to be (and likely are already) hard coded policy to prevent a VM from creating v4vtables policy where it's anything other than the destination (ingress only).
@@ -349,6 +351,7 @@ Next steps include a proposal for forward progress on V4V access control with XS
 
 == Musings ==
 
+<pre>
  So here is some of the reasoning behind why we think v4v is a good solution
  for inter-domain communication (and why we think it is better than the current
  shared memory grant method that is used).
@@ -385,6 +388,7 @@ Next steps include a proposal for forward progress on V4V access control with XS
     the other domain in the process.
   - Using the grant-ref model and having to map grant pages on each transfer cause updates to V->P memory mappings
     and thus leads to TLB misses and flushes (TLB flushes are expensive operations).
+</pre>
 
 == Upstream Notes ==
 
