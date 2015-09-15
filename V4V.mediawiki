@@ -305,8 +305,10 @@ Similarly we'll need to work up a patch to the default XSM policy which adds the
 ==== Policy Examples ====
 So for the sake of argument let's assume that we implement the XSM stuff above and we can write XSM policy like the following:
 
+<code>
  allow domA_t self:v4v { create delete };
  allow domB_t domA_t:v4v send;
+</code>
 
 This would allow a VM with the label domB_t to send data to a V4V ring with the label domA_t (presumably belonging to the VM labeled domA_t).
 This gives us the same semantics as the SELinux extensions to DBus.
