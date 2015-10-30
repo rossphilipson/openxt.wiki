@@ -1,3 +1,7 @@
+
+<img src="https://licensebuttons.net/l/by/4.0/88x31.png"/><br>
+Copyright 2014 by Citrix Systems Inc.  Created by Ross Philipson <ross.philipson@citrix.com>.  This work is licensed under the Creative Commons Attribution 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/.
+
 This is a set of guidelines for how to format commit messages for various types of commits to OpenXT. Because OpenXT uses the Github pull request mechanism, the standard patch submission via mailing lists guidelines don't really apply. There are mainly two types of commits that are addressed here. General commits are those where a pull request has one or more commits that will go directly into a repository. Patch commits are slightly different. It is still a direct commit to a repository (a patch queue in this case) but the committed item is actually a patch.
 
 ### General Commits
